@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: AuthService
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/auth_db}
+    username: ${DB_USER:user_auth}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update # Passé en update pour ne pas perdre tes rôles à chaque reboot
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:11000/realms/auth-realm}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:11000/realms/auth-realm/protocol/openid-connect/certs}
+
+logging:
+  level:
+    com.example.AuthService.infrastructure.identity.keycloak: INFO
+    org.springframework.security: INFO
+    org.springframework.security.oauth2: INFO
+
+server:
+  port: 8085
+
+# Cette section est utilisée par ton KeycloakAdapter (Infrastructure)
+keycloak:
+  auth-server-url: ${KEYCLOAK_URL:http://localhost:11000}
+  realm: ${KEYCLOAK_REALM:auth-realm}
+  client-id: ${KEYCLOAK_CLIENT_ID:auth-service}
+  client-secret: ${KEYCLOAK_CLIENT_SECRET:auth-service-secret}
+  admin:
+    username: ${KEYCLOAK_ADMIN_USERNAME:admin}
+    password: ${KEYCLOAK_ADMIN_PASSWORD:admin}
+
+
+springdoc:
+  swagger-ui:
+    # Force Swagger à charger ton JSON local
+    url: /v3/api-docs
+    path: /swagger-ui.html
+    # Désactive l'affichage du Petstore par défaut
+    disable-swagger-default-url: true
+    # Supprime l'avertissement de SpringDoc au démarrage
+    enabled: true
+  api-docs:
+    enabled: true

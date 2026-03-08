@@ -1,0 +1,39 @@
+{
+  "realm": "auth-realm",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+
+  "clients": [
+    {
+      "clientId": "auth-service",
+      "name": "Auth Service",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "auth-service-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "consentRequired": false,
+      "attributes": {
+        "access.token.lifespan": "900",
+        "post.logout.redirect.uris": "+"
+      }
+    }
+  ],
+
+  "roles": {
+    "realm": [
+      { "name": "ROLE_ADMIN", "description": "Gère la plateforme (accès complet, administration)" },
+      { "name": "ROLE_CLIENT", "description": "Personne qui commande (profil, commandes)" },
+      { "name": "ROLE_LIVREUR", "description": "Personne qui livre (livraisons)" },
+      { "name": "ROLE_RESTAURANT", "description": "Établissement qui prépare les commandes" },
+      { "name": "ROLE_USER", "description": "Utilisateur standard de l'application" }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:8085
+# NOTE: Ne pas mettre de guillemets autour des tokens ci-dessous
+# IMPORTANT: Copiez bien le refreshToken (HS512) et non l'accessToken (RS256)
+@accessToken = eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJHUW1PYlAxLWlfcnJ3WnoyUEcyTE5wMUIxczY2dmlkenVHd2hTa0NfYU9BIn0.eyJleHAiOjE3NzI5NTEwOTgsImlhdCI6MTc3Mjk1MDE5OCwianRpIjoib2ZydHJvOmI0NDNkMDNmLTdlYzYtY2MxNi1lODY5LTg3YzkzZWE3YTM2NiIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6MTEwMDAvcmVhbG1zL2F1dGgtcmVhbG0iLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiMzc1YmJiMTQtYmMzMC00Y2Y2LWE0MmQtZDgwYTQ0OGJiMTVkIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYXV0aC1zZXJ2aWNlIiwic2lkIjoiYVBhejF4TlJYMTRjVFF4cjVLU3VvNUlWIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJST0xFX1VTRVIiLCJvZmZsaW5lX2FjY2VzcyIsImRlZmF1bHQtcm9sZXMtYXV0aC1yZWFsbSIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJwcm9maWxlIG9mZmxpbmVfYWNjZXNzIGVtYWlsIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5hbWUiOiJKZWFuIER1cG9udCIsInByZWZlcnJlZF91c2VybmFtZSI6InRlc3QxNEBkZW1vLmNvbSIsImdpdmVuX25hbWUiOiJKZWFuIiwiZmFtaWx5X25hbWUiOiJEdXBvbnQiLCJlbWFpbCI6InRlc3QxNEBkZW1vLmNvbSJ9.haoPLjjS1fDDS7npKh4CRAVPAwFNy0A6zK5zjVhcDh8cgBXggkKa0dd2m-FrM9BZ-hklvjjZZMqGLnE2es9DfuvL2gM4K1oGPvCbv307-CEtUZzJjqe87e3s962CDjn4_xBXGmoEJY5CBr6uwZ5kGtUTM9cHBBx5cqchfVBnOrHZKmV0HefdRwRQVIykQPOu6L6BVwZvcQZyC_hddXRBXw0T7CB0f11kfcYg41HX2a2PUsqBfwwnW-YUseUX0OhccxGC__BF4PuZi12CyqL0CHcVZvRb8bqH89hq9l3G0vJC3CS2gXq9ytNg9HK3RIudVy35nSNbYfupGhuwW5PvnQ
+@refreshToken = eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI5NGY3ZDdhYi1kNGZmLTQzNTYtOGJiYy0wNjI2ZDhmN2RiOTIifQ.eyJpYXQiOjE3NzI5NTAxOTgsImp0aSI6ImM2NzdmODAxLTNlNmUtNzc2Ny01YzU1LTkyYjk3OWI1MmM0MSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6MTEwMDAvcmVhbG1zL2F1dGgtcmVhbG0iLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjExMDAwL3JlYWxtcy9hdXRoLXJlYWxtIiwic3ViIjoiMzc1YmJiMTQtYmMzMC00Y2Y2LWE0MmQtZDgwYTQ0OGJiMTVkIiwidHlwIjoiT2ZmbGluZSIsImF6cCI6ImF1dGgtc2VydmljZSIsInNpZCI6ImFQYXoxeE5SWDE0Y1RReHI1S1N1bzVJViIsInNjb3BlIjoicHJvZmlsZSB3ZWItb3JpZ2lucyBiYXNpYyBvZmZsaW5lX2FjY2VzcyBzZXJ2aWNlX2FjY291bnQgcm9sZXMgZW1haWwgYWNyIn0.KzhOFzQKMZRPcFnBaS-A3TZRxZq2p2RY359zvVYSESQvIXHIyVM_bmHjoEgTrvPfCw6y68dmh2CV03hGtDO_lw
+
+### Health (Swagger / OpenAPI)
+GET {{baseUrl}}/v3/api-docs
+
+###
+GET {{baseUrl}}/swagger-ui/index.html
+
+### Register
+POST {{baseUrl}}/api/v1/users/register
+Content-Type: application/json
+
+{
+  "email": "test14@demo.com",
+  "firstName": "Jean",
+  "lastName": "Dupont",
+  "password": "Password1234",
+  "organizationName": null
+}
+
+### Login
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "test14@demo.com",
+  "password": "Password1234"
+}
+
+### Refresh token
+POST {{baseUrl}}/api/v1/auth/refresh?refresh_token={{refreshToken}}
+
+### Logout
+POST {{baseUrl}}/api/v1/auth/logout
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
